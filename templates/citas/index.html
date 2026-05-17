@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h3><i class="fas fa-calendar-alt"></i> Gestión de Citas</h3>
+    </div>
+    <div class="card-body">
+        <div class="mb-3">
+            <a href="{{ url_for('cita.crear') }}" class="btn btn-primary">
+                <i class="fas fa-plus"></i> Nueva Cita
+            </a>
+            <a href="{{ url_for('cita.agenda') }}" class="btn btn-secondary">
+                <i class="fas fa-calendar-week"></i> Ver Agenda
+            </a>
+        </div>
+        
+        {% if citas %}
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha y Hora</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Motivo</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for cita in citas %}
+                    <tr>
+                        <td>{{ cita.id_cita }}</td>
+                        <td>{{ cita.fecha_hora.strftime('%d/%m/%Y %H:%M') }}</td>
+                        <td>{{ cita.paciente.nombre }}</td>
+                        <td>{{ cita.medico.nombre }}</td>
+                        <td>{{ cita.motivo[:50] }}</td>
+                        <td>
+                            <span class="badge bg-{{ 'success' if cita.estado == 'Confirmada' else 'warning' if cita.estado == 'Pendiente' else 'danger' }}">
+                                {{ cita.estado }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="btn-group">
+                                <a href="{{ url_for('cita.edit', id=cita.id_cita) }}" class="btn btn-sm btn-warning">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <a href="{{ url_for('cita.cambiar_estado', id=cita.id_cita, estado='Confirmada') }}" class="btn btn-sm btn-success" title="Confirmar">
+                                    <i class="fas fa-check"></i>
+                                </a>
+                                <a href="{{ url_for('cita.cambiar_estado', id=cita.id_cita, estado='Cancelada') }}" class="btn btn-sm btn-danger" title="Cancelar">
+                                    <i class="fas fa-times"></i>
+                                </a>
+                                <a href="{{ url_for('cita.delete', id=cita.id_cita) }}" class="btn btn-sm btn-danger" onclick="return confirm('¿Eliminar?')">
+                                    <i class="fas fa-trash"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="alert alert-info">No hay citas registradas</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

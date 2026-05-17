@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-primary text-white">
+        <h3><i class="fas fa-calendar-week"></i> Agenda de Citas</h3>
+    </div>
+    <div class="card-body">
+        <div id="calendar"></div>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        var calendarEl = document.getElementById('calendar');
+        var calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'timeGridWeek',
+            locale: 'es',
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: '/citas/api/citas',
+            eventClick: function(info) {
+                alert('Cita: ' + info.event.title + '\nEstado: ' + info.event.extendedProps.estado);
+            }
+        });
+        calendar.render();
+    });
+</script>
+<style>
+    #calendar {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+</style>
+{% endblock %}

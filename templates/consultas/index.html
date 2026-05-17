@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+      <div class="card-header bg-success text-white">
+        <h3>lista de Consulta</h3>
+    </div>
+    
+        <a href="{{ url_for('consulta.create') }}" class="btn btn-primary mb-3">
+            Nueva Consulta
+        </a>
+        
+        {% if consultas %}
+        
+            <table class="table table-striped">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Fecha</th>
+                        <th>Paciente</th>
+                        <th>Médico</th>
+                        <th>Diagnóstico</th>
+                        <th>Tratamiento</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for consulta in consultas %}
+                    <tr>
+                        <td>{{ consulta.id_consulta }}</td>
+                        <td>{{ consulta.fecha.strftime('%Y-%m-%d %H:%M') }}</td>
+                        <td>{{ consulta.paciente.nombre }}</td>
+                        <td>{{ consulta.medico.nombre }}</td>
+                        <td>{{ consulta.diagnostico}}</td>
+                        <td>{{ consulta.tratamiento }}</td>
+                        <td>
+                            
+                                <a href="{{ url_for('consulta.edit', id=consulta.id_consulta) }}" class="btn btn-warning">
+                                    editar
+                                </a>
+                                <a href="{{ url_for('consulta.delete', id=consulta.id_consulta) }}" class="btn btn-danger" onclick="return confirm('¿Está seguro de eliminar esta consulta?')">
+                                    eliminar
+                                </a>
+                            </div>
+                         </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+    <div class="alert alert-info">No hay consultas registradas.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

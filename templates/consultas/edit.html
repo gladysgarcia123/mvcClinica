@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header bg-warning">
+        <h3><i class="fas fa-edit"></i> Editar Consulta</h3>
+    </div>
+    <div class="card-body">
+        <form method="POST">
+            <div class="mb-3">
+                <label for="fecha" class="form-label">Fecha y Hora *</label>
+                <input type="datetime-local" class="form-control" id="fecha" name="fecha" value="{{ consulta.fecha.strftime('%Y-%m-%dT%H:%M') }}" required>
+            </div>
+            <div class="mb-3">
+                <label for="id_paciente" class="form-label">Paciente *</label>
+                <select class="form-control" id="id_paciente" name="id_paciente" required>
+                    <option value="">Seleccione un paciente</option>
+                    {% for paciente in pacientes %}
+                    <option value="{{ paciente.id_paciente }}" {% if paciente.id_paciente == consulta.id_paciente %}selected{% endif %}>
+                        {{ paciente.nombre }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="id_medico" class="form-label">Médico *</label>
+                <select class="form-control" id="id_medico" name="id_medico" required>
+                    <option value="">Seleccione un médico</option>
+                    {% for medico in medicos %}
+                    <option value="{{ medico.id_medico }}" {% if medico.id_medico == consulta.id_medico %}selected{% endif %}>
+                        {{ medico.nombre }} - {{ medico.especialidad }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="mb-3">
+                <label for="diagnostico" class="form-label">Diagnóstico *</label>
+                <textarea class="form-control" id="diagnostico" name="diagnostico" rows="3" required>{{ consulta.diagnostico }}</textarea>
+            </div>
+            <div class="mb-3">
+                <label for="tratamiento" class="form-label">Tratamiento *</label>
+                <textarea class="form-control" id="tratamiento" name="tratamiento" rows="3" required>{{ consulta.tratamiento }}</textarea>
+            </div>
+            <button type="submit" class="btn btn-warning">
+                Actualizar
+            </button>
+            <a href="{{ url_for('consulta.index') }}" class="btn btn-primary">
+                Cancelar
+            </a>
+        </form>
+    </div>
+</div>
+{% endblock %}
